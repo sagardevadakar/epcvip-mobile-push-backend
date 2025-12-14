@@ -11,8 +11,6 @@ class SNSPushService
 
     public function __construct(
         string $region,
-        string $accessKey,
-        string $secretKey,
         string $platformArnAndroid
     ) {
         $this->platformArnAndroid = $platformArnAndroid;
@@ -20,12 +18,7 @@ class SNSPushService
         $this->sns = new SnsClient([
             'region' => $region,
             'version' => 'latest',
-            // 'credentials' => [
-            //     'key' => $accessKey,
-            //     'secret' => $secretKey,
-            // ],
-            'profile' => 'pushvipproduction', 
-            // or use 'profile' => 'pushvipproduction' if using AWS CLI profiles
+           // 'profile' => 'pushvipproduction', 
             'http' => [
                 'timeout' => 5,
                 'connect_timeout' => 3,

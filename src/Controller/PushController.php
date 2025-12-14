@@ -8,6 +8,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\HttpFoundation\Response;
 
 
 class PushController extends AbstractController
@@ -76,5 +77,21 @@ class PushController extends AbstractController
                 "message" => $e->getMessage()
             ], 404);
         }
+    }
+
+    /**
+     * @Route("/health", methods={"GET"})
+     */
+    public function health(): Response
+    {
+        return new Response('OK', 200);
+    }
+
+    /**
+     * @Route("/", methods={"GET"})
+     */
+    public function home(): Response
+    {
+        return new Response('OK', 200);
     }
 }

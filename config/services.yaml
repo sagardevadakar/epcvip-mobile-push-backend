@@ -23,8 +23,6 @@ services:
     App\Service\SNSPushService:
         arguments:
             $region: '%env(AWS_REGION)%'
-            $accessKey: '%env(AWS_ACCESS_KEY_ID)%'
-            $secretKey: '%env(AWS_SECRET_ACCESS_KEY)%'
             $platformArnAndroid: '%env(SNS_PLATFORM_ARN)%'       
 
     # add more service definitions when explicit configuration is needed

@@ -1,0 +1,37 @@
+version: '3.9'
+
+services:
+  web:
+    image: nginx:latest
+    container_name: nginx-symfony
+    ports:
+      - "8001:80"
+    volumes:
+      - ".:/app:cached"                           # Project files
+      - "./docker/nginx/site.conf:/etc/nginx/conf.d/default.conf:ro"
+      - "./docker/php.ini:/usr/local/etc/php/conf.d/custom.ini:ro"
+    depends_on:
+      - php
+    networks:
+      - symfony-network
+
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: php83-symfony
+    volumes:
+      - ".:/app:cached"                             # Project files
+      - "./docker/php.ini:/usr/local/etc/php/conf.d/custom.ini"
+      - "./docker/php-fpm.conf:/usr/local/etc/php-fpm.d/php-fpm.conf"
+    expose:
+      - "9000"
+    environment:
+      APP_ENV: dev
+      COMPOSER_ALLOW_SUPERUSER: 1
+    networks:
+      - symfony-network
+
+networks:
+  symfony-network:
+    driver: bridge
